@@ -29,7 +29,7 @@ Every model call and every cluster write is recorded in `.selfheal/runs/<run>/au
 ## Quick start
 
 ```bash
-pip install git+https://github.com/Ramneek-kalra/selfheal-k8s.git
+pip install selfheal-k8s
 export OPENAI_API_KEY=...           # or ANTHROPIC_API_KEY, with --provider anthropic
 
 selfheal diagnose -n staging -d web                  # read-only: what would it do?
