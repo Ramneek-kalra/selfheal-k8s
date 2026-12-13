@@ -1,5 +1,9 @@
 # selfheal-k8s
 
+[![CI](https://github.com/Ramneek-kalra/selfheal-k8s/actions/workflows/ci.yml/badge.svg)](https://github.com/Ramneek-kalra/selfheal-k8s/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+
 Guarded, LLM-assisted self-healing for Kubernetes Deployments.
 
 `selfheal` watches one Deployment, classifies the fault, proposes a single small change, checks that change against deterministic guardrails, and only then applies it. If the rollout does not recover, it rolls the Deployment back to the revision it had before the run.
@@ -25,7 +29,7 @@ Every model call and every cluster write is recorded in `.selfheal/runs/<run>/au
 ## Quick start
 
 ```bash
-pip install selfheal-k8s            # once published
+pip install git+https://github.com/Ramneek-kalra/selfheal-k8s.git
 export OPENAI_API_KEY=...           # or ANTHROPIC_API_KEY, with --provider anthropic
 
 selfheal diagnose -n staging -d web                  # read-only: what would it do?
