@@ -1,0 +1,18 @@
+# Example configuration. Copy to ./selfheal.yaml and adjust.
+# API keys are NOT configured here. Set OPENAI_API_KEY or ANTHROPIC_API_KEY in your environment.
+
+provider: openai
+# model: gpt-6.3-astra          # optional; defaults per provider
+
+allowed_namespaces:
+  - staging
+
+forbidden_labels:
+  env: prod
+
+max_memory_increase_pct: 50
+max_probe_multiplier: 2
+rollout_timeout_seconds: 300
+stability_window_seconds: 60
+kill_switch_path: .selfheal/HALT
+audit_dir: .selfheal/runs
