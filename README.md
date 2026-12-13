@@ -6,6 +6,10 @@
 
 Guarded, LLM-assisted self-healing for Kubernetes Deployments.
 
+![selfheal-k8s demo](docs/demo/selfheal-demo.gif)
+
+*The fault injection and pod states are live output from a kind cluster. The decision steps after them are replayed output from a live test run, and are labelled as such in the recording.*
+
 `selfheal` watches one Deployment, classifies the fault, proposes a single small change, checks that change against deterministic guardrails, and only then applies it. If the rollout does not recover, it rolls the Deployment back to the revision it had before the run.
 
 It is **dry-run by default**. Nothing changes in your cluster unless you pass `--apply`.
